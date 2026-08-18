@@ -1,151 +1,66 @@
 <p align="center">
-    <a href="https://krayincrm.com">
-        <picture>
-            <source media="(prefers-color-scheme: dark)" height="100" srcset="packages/Webkul/Admin/src/Resources/assets/images/dark-logo.svg">
-            <source media="(prefers-color-scheme: light)" height="100" srcset="packages/Webkul/Admin/src/Resources/assets/images/logo.svg">
-            <img alt="Krayin CRM" height="100" src="packages/Webkul/Admin/src/Resources/assets/images/logo.svg">
-        </picture>
-    </a>
+  <img src=".github/screenshot-ja.png" alt="Krayin 日本語UI（リードかんばん）" width="800">
 </p>
 
-<p align="center">
-<a href="https://packagist.org/packages/krayin/laravel-crm"><img src="https://poser.pugx.org/krayin/laravel-crm/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/krayin/laravel-crm"><img src="https://poser.pugx.org/krayin/laravel-crm/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/krayin/laravel-crm"><img src="https://poser.pugx.org/krayin/laravel-crm/license.svg" alt="License"></a>
-</p>
+# Krayin 日本語版（非公式） / Krayin JP
 
+[Krayin CRM](https://github.com/krayin/laravel-crm)（Laravel製オープンソースCRM・MITライセンス）の**非公式日本語化リポジトリ**です。管理画面・インストーラーなど**4パッケージ・全2,066キー**を日本語に翻訳しています。
 
-![enter image description here](https://raw.githubusercontent.com/krayin/temp-media/master/dashboard.png)
+> **本家への還元**: この翻訳は本家に [PR #2638](https://github.com/krayin/laravel-crm/pull/2638) として提出済みです。マージされ次第、本家だけで日本語が使えるようになります。それまでの間、このリポジトリの `jp` ブランチをお使いください。
 
-## Topics
+## できること
 
-1. [Introduction](#introduction)
-2. [Documentation](#documentation)
-3. [Requirements](#requirements)
-4. [Installation & Configuration](#installation-and-configuration)
-4. [Docker Installation](https://devdocs.krayincrm.com/2.0/introduction/docker.html)
-5. [Krayin Cloud System](#krayin-cloud-hosting)
-6. [License](#license)
-7. [Security Vulnerabilities](#security-vulnerabilities)
+- リード管理（パイプライン×ステージのかんばん・停滞日数の追跡）
+- 顧客台帳（個人・組織・カスタム属性）
+- 活動記録（電話・会議・メモ・ファイル・メールをリードに紐づけ）
+- 見積（明細・税・値引・PDF）／ワークフロー自動化／Webフォーム
+- ダッシュボード（受注・失注金額、ソース別売上）
 
-### Introduction
+## 新規インストール（日本語）
 
-[Krayin CRM](https://krayincrm.com) is a hand tailored CRM framework built on some of the hottest opensource technologies
-such as [Laravel](https://laravel.com) (a [PHP](https://secure.php.net/) framework) and [Vue.js](https://vuejs.org)
-a progressive Javascript framework.
+要件: PHP 8.3+ / MySQL / Composer
 
-**Free & Opensource Laravel CRM solution for SMEs and Enterprises for complete customer lifecycle management.**
-
-**Read our documentation: [Krayin CRM Docs](https://devdocs.krayincrm.com/)**
-
-**We also have a forum for any type of concerns, feature requests, or discussions. Please visit: [Krayin CRM Forums](https://forums.krayincrm.com/)**
-
-# Visit our live [Demo](https://demo.krayincrm.com)
-
-<a href="javascript:void();">
-    <img class="flag-img" src="https://raw.githubusercontent.com/krayin/temp-media/master/visit-our-live-demo.png" alt="Chinese" width="100%">
-</a>
-
-It packs in lots of features that will allow your E-Commerce business to scale in no time:
-
--   Descriptive and Simple Admin Panel.
--   Admin Dashboard.
--   Custom Attributes.
--   Built on Modular Approach.
--   Email parsing via Sendgrid.
--   Check out [these features and more](https://krayincrm.com/features/).
-
-**For Developers**:
-Take advantage of two of the hottest frameworks used in this project -- Laravel and Vue.js -- both of which have been used in Krayin CRM.
-
-### Documentation
-
-#### Krayin Documentation [https://devdocs.krayincrm.com](https://devdocs.krayincrm.com)
-
-### Requirements
-
--   **SERVER**: Apache 2 or NGINX.
--   **RAM**: 3 GB or higher.
--   **PHP**: 8.3 or higher
--   **Composer**: 2.5 or higher
--   **For MySQL users**: 8.0.32 or higher.
-
-### Installation and Configuration
-
-##### Execute these commands below, in order
-
-```
-composer create-project
+```bash
+git clone -b jp https://github.com/katsushi2441/krayin-jp.git krayin
+cd krayin
+composer install
+cp .env.example .env   # DB接続とAPP_URLを設定
+php artisan key:generate
+php artisan krayin-crm:install   # ロケールで ja（日本語）を選択
 ```
 
--   Find **.env** file in root directory and change the **APP_URL** param to your **domain**.
+Webサーバーを `public/` に向ければ完了です（開発なら `php artisan serve`）。
 
--   Also, Configure the **Mail** and **Database** parameters inside **.env** file.
+## 既存のKrayinに日本語だけ足す
 
-```
-php artisan krayin-crm:install
-```
+次の5ファイルをコピーするだけです（ビルド不要・置けば即反映）。
 
-**To execute Krayin**:
+- `packages/Webkul/Admin/src/Resources/lang/ja/app.php`
+- `packages/Webkul/Installer/src/Resources/lang/ja/app.php`
+- `packages/Webkul/WebForm/src/Resources/lang/ja/app.php`
+- `packages/Webkul/GoogleContact/src/Resources/lang/ja/app.php`
+- `config/app.php` の `available_locales` に `'ja' => '日本語',` を1行追加
 
-##### On server:
+その後、管理画面の **環境設定 → 一般 → 言語設定** で「日本語」を選択してください。
 
-Warning: Before going into production mode we recommend you uninstall developer dependencies.
-In order to do that, run the command below:
+## 注意点
 
-> composer install --no-dev
+- **初期データ（パイプラインのステージ名など）はインストール時の言語でシードされます。** 最初から日本語で使う場合は、インストーラーの言語選択で日本語を選んでください
+- MySQLが必須です（SQLite不可）
+- 詳しい導入ガイド（スクリーンショット・ハマりどころ・用語対訳）: [Krayin日本語化ガイド](https://katsushi2441.github.io/vwork/articles/2026-08-18-krayin-crm-japanese-guide.html)
 
-```
-Open the specified entry point in your hosts file in your browser or make an entry in hosts file if not done.
-```
+## 翻訳の品質について
 
-##### On local:
+- 英語版とのキー完全一致（欠落0・余剰0）とプレースホルダ（`:attribute` 等）の保持を機械検証済み
+- CRMの定番用語で統一: Lead=リード / Quote=見積 / Pipeline=パイプライン / Won・Lost=受注・失注 / Rotten=停滞
+- 誤訳の指摘・改善提案はIssue・PRで歓迎します
 
-```
-php artisan route:clear
-php artisan serve
-```
+## ライセンスとクレジット
 
+- 本体・翻訳ともに [MIT License](LICENSE)（本家に準拠）
+- Krayin は [Webkul](https://webkul.com/) 社が主導するオープンソースプロジェクトです。**本リポジトリは非公式であり、Webkul社とは無関係です**
+- 日本語化: [株式会社エクスブリッジ](https://kurage.exbridge.jp/)（名古屋・Kurage AI Project）。質問は[名古屋AI経営勉強会](https://kurage.exbridge.jp/nagoya-ai-study.php)へどうぞ
 
-**How to log in as admin:**
+---
 
-> _http(s)://example.com/admin/login_
-
-```
-email:admin@example.com
-password:admin123
-```
-
-### Krayin Cloud Hosting
-
-[Krayin CRM Cloud Hosting](https://krayincrm.com/crm-cloud-hosting) is a fully managed hosting solution where our team sets up, secures, and configures your Krayin CRM on reliable infrastructure.
-
-Get a ready-to-use CRM on your own domain, without manual installation or infrastructure complexity, and focus on growing your business while we handle the technology.
-
-![Krayin CRM Cloud Hosting](https://raw.githubusercontent.com/krayin/temp-media/master/cloud_hosting.png)
-
-### Krayin CRM Multi Tenant SaaS
-
-[Krayin CRM Multi Tenant SaaS](https://krayincrm.com/extensions/krayin-crm-multi-tenant-saas-extension/) Krayin Multitenant SaaS is a Laravel-based CRM solution that allows multiple businesses (tenants) to use a single application instance while keeping their data isolated and secure.
-
-![enter image description here](https://raw.githubusercontent.com/krayin/temp-media/master/krayin-saas.png)
-
-### WhatsApp CRM Integration
-
-[Krayin CRM WhatsApp](https://krayincrm.com/extensions/krayin-crm-whatsapp-extension/) Extension enables the store administrator to generate leads via their WhatsApp number.
-
-![enter image description here](https://raw.githubusercontent.com/krayin/temp-media/master/krayin-crm-whatsapp-integration.png)
-
-### VoIP CRM Integration
-
-[Krayin CRM VoIP](https://krayincrm.com/extensions/krayin-crm-voip/) extension allows the user to make Trunk calls over a broadband Internet connection and the user can also perform Inbound routes.
-
-![enter image description here](https://raw.githubusercontent.com/krayin/temp-media/master/krayin-voip.png)
-
-### License
-
-Krayin CRM is a fully open-source CRM framework which will always be free under the [MIT License](https://github.com/krayin/laravel-crm/blob/2.1/LICENSE).
-
-### Security Vulnerabilities
-
-Please don't disclose security vulnerabilities publicly. If you find any security vulnerability in Krayin CRM then please email us: sales@krayincrm.com.
+*This is an unofficial Japanese localization fork of [Krayin CRM](https://github.com/krayin/laravel-crm). The Japanese locale has been submitted upstream as [PR #2638](https://github.com/krayin/laravel-crm/pull/2638). Original README: see the upstream repository.*
