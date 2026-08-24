@@ -1,0 +1,6 @@
+URL=https://proto.exbridge.jp/krayin/admin/login
+ADMIN_EMAIL=admin@exbridge.jp
+ADMIN_PASS=FtpLgpuwiPb8uXDb
+DB_HOST=mysql401.phy.heteml.lan
+DB_NAME=_krayin
+DB_USER=_krayin

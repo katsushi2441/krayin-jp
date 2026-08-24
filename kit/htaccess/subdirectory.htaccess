@@ -1,0 +1,29 @@
+# Krayin(Laravel) を 共有レンタルサーバーのサブディレクトリ /krayin/ で動かす。
+#
+# 実測で分かった注意点:
+#  1) public/index.php を直接呼ぶと SCRIPT_NAME が /krayin/public/index.php になり、
+#     Laravel がベースパスを誤認して全ルートが404になる。
+#     → ルート直下の index.php を入口にして SCRIPT_NAME を固定する。
+#  2) 資産の実体は public/build/ と public/admin/build/ の両方にある。
+#  3) RewriteCond で %{REQUEST_URI} を使うと /krayin/ が二重になって一致しない。
+#     → RewriteBase 後の $1（相対パス）で判定する。
+AddDefaultCharset UTF-8
+AddHandler php-script .php
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /krayin/
+
+# アプリ本体・設定・依存は直接読ませない
+RewriteRule ^(app|bootstrap|config|database|packages|resources|routes|storage|tests|vendor)/ - [F]
+RewriteRule ^(\.env|composer\.(json|lock)|artisan) - [F]
+
+# public/ に実体があるもの（JS・CSS・画像）はそのまま返す
+RewriteCond $1 !^index\.php$
+RewriteCond %{DOCUMENT_ROOT}/krayin/public/$1 -f
+RewriteRule ^(.+)$ public/$1 [L]
+
+# 残りはすべて入口の index.php へ（Laravelのルーティングに渡す）
+RewriteRule ^ index.php [L]
+</IfModule>
