@@ -2,11 +2,14 @@
 /**
  * リードに担当者（人）と会社を紐づける。
  * 紐づけないとかんばんのカードが「Unknown」になり、誰に連絡するのか分からない。
- * あわせて通貨のキャッシュを落とす（core_configを変えても表示が$のままになる）。
  */
 use Illuminate\Support\Facades\DB;
 
-$userId = DB::table('users')->where('email', 'demo@exbridge.jp')->value('id');
+// 担当者: SEED_USER_EMAIL があればその人、無ければ一番最初に作った利用者
+$seedEmail = getenv('SEED_USER_EMAIL');
+$userId = $seedEmail
+    ? DB::table('users')->where('email', $seedEmail)->value('id')
+    : DB::table('users')->orderBy('id')->value('id');
 $now = now();
 
 // タイトルの会社名 => [担当者名, 役職, 電話, メール]

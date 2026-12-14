@@ -5,13 +5,17 @@
  * 空のかんばんを見せても何も伝わらない。営業の1週間が見えるように、
  * 段階の違うリードを並べる。金額は円で入れる（既定は$表示なので設定も直す）。
  *
- * 使い方（Krayinのルートで）: php artisan tinker --execute="require 'scripts/seed_demo.php';"
+ * 使い方（Krayinのルートで）: php artisan tinker --execute="require 'tools/seed-sample-leads.php';"
  * 何度流しても増えない（同じ題名があれば作らない）。
  */
 use Illuminate\Support\Facades\DB;
 
-$userId = DB::table('users')->where('email', 'demo@exbridge.jp')->value('id');
-if (!$userId) { echo "demoユーザーが居ません\n"; return; }
+// 担当者: SEED_USER_EMAIL があればその人、無ければ一番最初に作った利用者
+$seedEmail = getenv('SEED_USER_EMAIL');
+$userId = $seedEmail
+    ? DB::table('users')->where('email', $seedEmail)->value('id')
+    : DB::table('users')->orderBy('id')->value('id');
+if (!$userId) { echo "担当者にする利用者が見つかりません（SEED_USER_EMAIL を確かめてください）\n"; return; }
 
 // 表示通貨を円にする。$0.00 のままだと日本の会社には読めない
 foreach ([
